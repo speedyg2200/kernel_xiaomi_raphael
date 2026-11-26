@@ -4358,7 +4358,13 @@ static inline void skb_set_redirected(struct sk_buff *skb, bool from_ingress)
 static inline void skb_reset_redirect(struct sk_buff *skb)
 {
 	skb->redirected = 0;
+#ifdef CONFIG_NET_CLS_ACT
+	/* Upstream folded tc_redirected into redirected; clear both here. */
+	skb->tc_redirected = 0;
+#endif
 }
+/* Lets out-of-tree compat layers (e.g. WireGuard) detect this helper. */
+#define skb_reset_redirect skb_reset_redirect
 
 #endif	/* __KERNEL__ */
 #endif	/* _LINUX_SKBUFF_H */

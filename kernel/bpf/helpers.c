@@ -172,9 +172,18 @@ const struct bpf_func_proto bpf_ktime_get_boot_ns_proto = {
 	.ret_type	= RET_INTEGER,
 };
 
+/* 4.14 lacks ktime_get_coarse_ns(); build it from the coarse monotonic clock. */
+static inline u64 bpf_ktime_get_coarse_mono_ns(void)
+{
+	struct timespec64 ts;
+
+	ktime_get_coarse_ts64(&ts);
+	return timespec64_to_ns(&ts);
+}
+
 BPF_CALL_0(bpf_ktime_get_coarse_ns)
 {
-	return ktime_get_coarse_ns();
+	return bpf_ktime_get_coarse_mono_ns();
 }
 
 const struct bpf_func_proto bpf_ktime_get_coarse_ns_proto = {
@@ -449,7 +458,7 @@ BPF_CALL_3(bpf_timer_init, struct bpf_timer_kern *, timer,
 	t->map = map;
 	t->prog = NULL;
 	rcu_assign_pointer(t->callback_fn, NULL);
-	hrtimer_init(&t->timer, clockid, HRTIMER_MODE_REL_SOFT);
+	hrtimer_init(&t->timer, clockid, HRTIMER_MODE_REL);
 	t->timer.function = bpf_timer_cb;
 	timer->timer = t;
 out_init:
@@ -527,7 +536,7 @@ BPF_CALL_3(bpf_timer_start, struct bpf_timer_kern *, timer,
 		ret = -EINVAL;
 		goto out_start;
 	}
-	hrtimer_start(&t->timer, ns_to_ktime(nsecs), HRTIMER_MODE_REL_SOFT);
+	hrtimer_start(&t->timer, ns_to_ktime(nsecs), HRTIMER_MODE_REL);
 out_start:
 	__bpf_spin_unlock_irqrestore(&timer->lock);
 	return ret;

@@ -5689,7 +5689,7 @@ BPF_CALL_5(bpf_skb_check_mtu, struct sk_buff *, skb,
 	if (skb_is_gso(skb)) {
 		ret = BPF_MTU_CHK_RET_SUCCESS;
 		if ((flags & BPF_MTU_CHK_SEGS) &&
-		    !skb_gso_validate_network_len(skb, mtu))
+		    !skb_gso_validate_mtu(skb, mtu))
 			ret = BPF_MTU_CHK_RET_SEGS_TOOBIG;
 	}
 out:
