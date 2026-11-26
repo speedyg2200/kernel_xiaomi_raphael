@@ -116,7 +116,7 @@ static __nocfi int ksu_setprocattr_old(struct task_struct *p, char *name, void *
 #endif
 
 // now choose what we have
-static typeof(security_setprocattr) *ksu_setprocattr __read_mostly = OVERLOAD_SETPROCATTR(security_setprocattr);
+static void *ksu_setprocattr __read_mostly = (void *)OVERLOAD_SETPROCATTR(security_setprocattr);
 #pragma GCC diagnostic pop
 #undef SETPROCATTR_TYPE_new2
 #undef SETPROCATTR_TYPE_new1
