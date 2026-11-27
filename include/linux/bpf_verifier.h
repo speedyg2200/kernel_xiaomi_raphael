@@ -426,6 +426,9 @@ bpf_verifier_log_attr_valid(const struct bpf_verifier_log *log)
 
 #define BPF_MAX_SUBPROGS 256
 
+/* size of type_str_buf in bpf_verifier. */
+#define TYPE_STR_BUF_LEN 64
+
 struct bpf_subprog_info {
 	/* 'start' has to be the first field otherwise find_subprog() won't work */
 	u32 start; /* insn idx of function entry point */
@@ -494,6 +497,8 @@ struct bpf_verifier_env {
 	u32 peak_states;
 	/* longest register parentage chain walked for liveness marking */
 	u32 longest_mark_read_walk;
+	/* buffer used in reg_type_str() to generate reg_type string */
+	char type_str_buf[TYPE_STR_BUF_LEN];
 };
 
 __printf(2, 0) void bpf_verifier_vlog(struct bpf_verifier_log *log,
