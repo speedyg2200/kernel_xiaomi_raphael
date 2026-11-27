@@ -2271,6 +2271,9 @@ static int __init bpf_event_init(void)
 	return 0;
 }
 
+fs_initcall(bpf_event_init);
+#endif /* CONFIG_MODULES */
+
 static int __init send_signal_irq_work_init(void)
 {
 	int cpu;
@@ -2283,6 +2286,4 @@ static int __init send_signal_irq_work_init(void)
 	return 0;
 }
 
-fs_initcall(bpf_event_init);
 subsys_initcall(send_signal_irq_work_init);
-#endif /* CONFIG_MODULES */
