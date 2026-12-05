@@ -323,7 +323,16 @@ static void msm_restart_prepare(const char *cmd)
 	if (in_panic) {
 		qpnp_pon_set_restart_reason(PON_RESTART_REASON_PANIC);
 	} else if (cmd != NULL) {
-		if (!strncmp(cmd, "bootloader", 10)) {
+		/* DEBUG: init sends "bootloader,<reason>" when a boot fails
+		 * (e.g. bootstrap-apexd-failed). Reboot normally instead of into
+		 * fastboot, so the warm reset keeps the failed boot's ramoops.
+		 * A plain "reboot bootloader" still enters fastboot.
+		 */
+		if (!strncmp(cmd, "bootloader,", 11)) {
+			pr_info("Treating '%s' as a normal reboot (debug)\n", cmd);
+			qpnp_pon_set_restart_reason(PON_RESTART_REASON_NORMAL);
+			__raw_writel(0x77665501, restart_reason);
+		} else if (!strncmp(cmd, "bootloader", 10)) {
 			qpnp_pon_set_restart_reason(
 				PON_RESTART_REASON_BOOTLOADER);
 			__raw_writel(0x77665500, restart_reason);

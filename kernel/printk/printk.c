@@ -108,7 +108,8 @@ enum devkmsg_log_masks {
 /* Keep both the 'on' and 'off' bits clear, i.e. ratelimit by default: */
 #define DEVKMSG_LOG_MASK_DEFAULT	0
 
-static unsigned int __read_mostly devkmsg_log = DEVKMSG_LOG_MASK_DEFAULT;
+/* DEBUG: no /dev/kmsg ratelimit, so early userspace errors reach ramoops */
+static unsigned int __read_mostly devkmsg_log = DEVKMSG_LOG_MASK_ON;
 
 static int __control_devkmsg(char *str)
 {
