@@ -732,7 +732,10 @@ static int ramoops_parse_dt(struct platform_device *pdev,
 	}
 
 	parse_u32("record-size", pdata->record_size, 0);
-	parse_u32("console-size", pdata->console_size, 0);
+	/* Keep a console log even when the bootloader-supplied DT has no
+	 * console-size (raphael's bootloader does not use the kernel's dtb).
+	 */
+	parse_u32("console-size", pdata->console_size, SZ_2M);
 	parse_u32("ftrace-size", pdata->ftrace_size, 0);
 	parse_u32("pmsg-size", pdata->pmsg_size, 0);
 	parse_u32("ecc-size", pdata->ecc_info.ecc_size, 0);

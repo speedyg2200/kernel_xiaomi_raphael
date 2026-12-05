@@ -712,6 +712,10 @@ skip_sysfs_create:
 
 	force_warm_reboot = of_property_read_bool(dev->of_node,
 						"qcom,force-warm-reboot");
+	/* Always warm-reset so DDR, and with it pstore/ramoops, survives a
+	 * reboot; raphael otherwise loses the previous boot's console log.
+	 */
+	force_warm_reboot = true;
 
 	return 0;
 
