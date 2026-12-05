@@ -93,6 +93,13 @@ enum {
 	 * Enable legacy local memory.events.
 	 */
 	CGRP_ROOT_MEMORY_LOCAL_EVENTS = (1 << 5),
+
+	/*
+	 * Enable recursive subtree protection (5.7 mount option). Accepted
+	 * so userspace can mount cgroup2 with it; this 4.14 memcg has no
+	 * effective-protection rework, so reclaim behaviour is unchanged.
+	 */
+	CGRP_ROOT_MEMORY_RECURSIVE_PROT = (1 << 6),
 };
 
 /* cftype->flags */
