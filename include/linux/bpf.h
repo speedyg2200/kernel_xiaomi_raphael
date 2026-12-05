@@ -1251,6 +1251,15 @@ struct bpf_trace_run_ctx {
 	u64 bpf_cookie;
 };
 
+struct bpf_cg_run_ctx {
+	struct bpf_run_ctx run_ctx;
+	const struct bpf_prog_array_item *prog_item;
+	/* 4.14: points at the hook's return value (e.g. bpf_sockopt_kern.retval),
+	 * so bpf_{get,set}_retval() and ctx->retval share one value.
+	 */
+	int *retval;
+};
+
 static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
 {
 	struct bpf_run_ctx *old_ctx = NULL;
